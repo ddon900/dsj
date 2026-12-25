@@ -1,6 +1,6 @@
 <div align="center">
 
-# 酒店版 · 电视家
+# 酒店直播
 
 ## 小型酒店 · 民宿专用的国内电视播放器
 
@@ -9,7 +9,7 @@
 基于 [mytv-android](https://github.com/yaoxieyoulei/mytv-android) 深度定制 · Kotlin · Jetpack Compose · Media3
 
 [![Android 5.0+](https://img.shields.io/badge/Android-5.0%2B-informational?logo=android)](https://apilevels.com)
-![Version 6.03](https://img.shields.io/badge/version-6.03-blue)
+![Version 6.04](https://img.shields.io/badge/version-6.04-blue)
 ![语音换台](https://img.shields.io/badge/语音控制-小微远场语音-orange)
 ![License MIT](https://img.shields.io/badge/license-MIT-green)
 
@@ -71,13 +71,13 @@
 
 正式安装包通过 GitHub Releases 分发：
 
-- 最新版 6.03：[MYTV-6.03.apk](https://github.com/ddon900/dsj/releases/download/v6.03/MYTV-6.03.apk)（显示名：电视家-6.03.apk）
+- 最新版 6.04：[MYTV-6.04.apk](https://github.com/ddon900/dsj/releases/download/v6.04/MYTV-6.04.apk)（显示名：酒店直播-6.04.apk）
 - 版本说明与历史发布：[GitHub Releases](https://github.com/ddon900/dsj/releases)
 
 | 项目 | 值 |
 | --- | --- |
 | 包名 | `hdpfans.com`（电视家 / HDP 协议槽位，不占用必装包 `com.morequick.player`） |
-| 当前版本 | 6.03（versionCode 603） |
+| 当前版本 | 6.04（versionCode 604） |
 | 语音控制 | 支持小微远场语音（按频道名 / 频道 ID / 上下台） |
 | 系统要求 | Android 5.0 及以上 |
 | 架构 | arm64-v8a / armeabi-v7a |
