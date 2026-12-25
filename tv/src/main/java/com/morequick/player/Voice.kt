@@ -7,10 +7,10 @@ import android.util.Log
 import top.yogiczy.mytv.tv.utlis.VoiceCommandBus
 
 /**
- * 小微语音（com.cvte.tv.xwspeech）电视家协议主入口。
+ * 小微语音（com.cvte.tv.xwspeech）电视家显式 Intent 兼容入口（兜底）。
  *
  * 反汇编实证（xwspeech.apk / DianShiJiaApi.kt，La/a/a/a/d/e/h/a.smali）：
- * - 按前台包名匹配到电视家适配器后，发显式 Intent：
+ * - h/c（com.morequick.player）适配器发显式 Intent：
  *     component = com.morequick.player/com.morequick.player.Voice
  *     flags     = 0x10000000 (FLAG_ACTIVITY_NEW_TASK)
  *     extras    = command("live"|"next"|"prev"),
@@ -18,9 +18,11 @@ import top.yogiczy.mytv.tv.utlis.VoiceCommandBus
  *                 channel_id（如 "cctv13"）,
  *                 from("com.cvte.tv.xwspeech")
  * - 4 个 com.dianshijia.*.player.* action 在 xwspeech 中只是接口方法返回值，
- *   从未被 sendBroadcast，因此仅作兜底保留在 ApiBroadcastReceiver 中。
+ *   从未被 sendBroadcast，因此仅作兜底保留。
  *
- * 本 Activity 只负责解析并写入 VoiceCommandBus，随后无 extras 拉起 MainActivity，
+ * 本应用（applicationId = hdpfans.com）的主语音路径是 HDP 适配器定向广播
+ * hdpfans.intent.action.API -> ApiBroadcastReceiver；本 Activity 仅作兼容兜底。
+ * 只负责解析并写入 VoiceCommandBus，随后无 extras 拉起 MainActivity，
  * 由 MainContent 在频道列表就绪后消费，天然支持冷启动积压命令。
  */
 class Voice : Activity() {

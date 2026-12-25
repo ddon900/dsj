@@ -21,17 +21,17 @@ object Constants {
 
     /**
      * IPTV直播源
-     * 第一项为默认源（zb.txt 直播源），第二项为酒店备用源（可在设置页切换）
+     * 第一项为默认源（jd.txt 酒店源），第二项为备用源（zb.txt，可在设置页切换）
      */
     val IPTV_SOURCE_LIST = IptvSourceList(
         listOf(
             IptvSource(
                 name = "默认直播源",
-                url = "https://gitee.com/ddon900/zby/raw/master/zb.txt",
+                url = "https://gitee.com/ddon900/al/raw/master/jd.txt",
             ),
             IptvSource(
-                name = "酒店备用源",
-                url = "https://gitee.com/ddon900/al/raw/master/jd.txt",
+                name = "备用直播源",
+                url = "https://gitee.com/ddon900/zby/raw/master/zb.txt",
             ),
         )
     )

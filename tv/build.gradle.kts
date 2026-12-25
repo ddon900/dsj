@@ -15,11 +15,14 @@ android {
     compileSdk = libs.versions.compileSdk.get().toInt()
 
     defaultConfig {
-        applicationId = "com.morequick.player"
+        // HDP 电视家包名：小微按前台包名匹配 HDP 适配器，定向发
+        // hdpfans.intent.action.API -> hdpfans.com/com.hdpfans.app.receiver.ApiBroadcastReceiver；
+        // 绝不占用 com.morequick.player（秒开 Launcher 必装守护包）
+        applicationId = "hdpfans.com"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
-        versionCode = 601
-        versionName = "6.01"
+        versionCode = 602
+        versionName = "6.02"
         vectorDrawables {
             useSupportLibrary = true
         }

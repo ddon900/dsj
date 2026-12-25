@@ -7,10 +7,11 @@ import android.util.Log
 import top.yogiczy.mytv.tv.utlis.VoiceCommandBus
 
 /**
- * 电视家（dianshijia）语音协议广播兜底接收端。
- * 小微真实主路径是显式 Intent 到 com.morequick.player/com.morequick.player.Voice
- * （见该类的反汇编注释）；本 receiver 兜底 tvlive2 / newlive 两套 4 action 广播
- * 与旧 HDP 协议 hdpfans.intent.action.API（ChannelNum）。
+ * 电视家 / HDP 语音协议接收端（本应用 applicationId = hdpfans.com）。
+ * 小微按前台包名匹配 HDP 适配器后，定向发
+ *   hdpfans.intent.action.API -> hdpfans.com/com.hdpfans.app.receiver.ApiBroadcastReceiver
+ *   extras: ChannelNum(int) 或 INTENT_API_NEXT_CHANNEL / INTENT_API_LAST_CHANNEL / INTENT_API_EXIT
+ * 这是本应用的主路径；同时兼容 tvlive2 / newlive 两套 4 action 广播与 command 语音指令。
  */
 class ApiBroadcastReceiver : BroadcastReceiver() {
 
