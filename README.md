@@ -9,7 +9,7 @@
 基于 [mytv-android](https://github.com/yaoxieyoulei/mytv-android) 深度定制 · Kotlin · Jetpack Compose · Media3
 
 [![Android 5.0+](https://img.shields.io/badge/Android-5.0%2B-informational?logo=android)](https://apilevels.com)
-![Version 6.02](https://img.shields.io/badge/version-6.02-blue)
+![Version 6.03](https://img.shields.io/badge/version-6.03-blue)
 ![语音换台](https://img.shields.io/badge/语音控制-小微远场语音-orange)
 ![License MIT](https://img.shields.io/badge/license-MIT-green)
 
@@ -71,13 +71,13 @@
 
 正式安装包通过 GitHub Releases 分发：
 
-- 最新版 6.02：[MYTV-6.02.apk](https://github.com/ddon900/dsj/releases/download/v6.02/MYTV-6.02.apk)（显示名：电视家-6.02.apk）
+- 最新版 6.03：[MYTV-6.03.apk](https://github.com/ddon900/dsj/releases/download/v6.03/MYTV-6.03.apk)（显示名：电视家-6.03.apk）
 - 版本说明与历史发布：[GitHub Releases](https://github.com/ddon900/dsj/releases)
 
 | 项目 | 值 |
 | --- | --- |
 | 包名 | `hdpfans.com`（电视家 / HDP 协议槽位，不占用必装包 `com.morequick.player`） |
-| 当前版本 | 6.02（versionCode 602） |
+| 当前版本 | 6.03（versionCode 603） |
 | 语音控制 | 支持小微远场语音（按频道名 / 频道 ID / 上下台） |
 | 系统要求 | Android 5.0 及以上 |
 | 架构 | arm64-v8a / armeabi-v7a |
@@ -103,7 +103,7 @@
 - 节目单全天刷新 + 启动强制刷新 + 清理过期缓存，确保凌晨 / 当日节目单不空白。
 - 设置页分类精简：直播源 / 节目单 / 界面 / 应用 / 更新 / 播放器 / 日志 / 推送 / 关于。
 - 远程自定义设置：浏览器访问 `http://<设备IP>:10481`。
-- 语音换台：小微按前台包名匹配到 HDP 电视家适配器后，向 `hdpfans.com/com.hdpfans.app.receiver.ApiBroadcastReceiver` 定向发 `hdpfans.intent.action.API`（`ChannelNum` 频道号，或 `INTENT_API_NEXT_CHANNEL` / `INTENT_API_LAST_CHANNEL` / `INTENT_API_EXIT`）；`ApiBroadcastReceiver` 同时兼容电视家 `com.dianshijia.tvlive2.player.*` / `newlive` 广播及 `command` 语音指令，频道按 77 台词典归一化匹配，支持冷启动直达。
+- 语音换台：小微按前台包名匹配到 HDP 电视家适配器后，向 `hdpfans.com/com.hdpfans.app.receiver.ApiBroadcastReceiver` 定向发 `hdpfans.intent.action.API`（`ChannelNum` 频道号，或 `INTENT_API_NEXT_CHANNEL` / `INTENT_API_LAST_CHANNEL` / `INTENT_API_EXIT`）；按频道名换台时小微先绑定 `hdpfans.com.aidl.Hdiy` 读取实时频道表，本应用由 `HdpIiyService` 提供，因此「中央五」「换到湖南卫视」等按名指令与默认/备用源序号始终对齐。`ApiBroadcastReceiver` 同时兼容电视家 `com.dianshijia.tvlive2.player.*` / `newlive` 广播及 `command` 语音指令，支持冷启动直达。
 
 ### 从源码构建
 

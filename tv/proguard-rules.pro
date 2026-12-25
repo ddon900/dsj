@@ -25,3 +25,6 @@
 -keep class com.hdpfans.app.receiver.ApiBroadcastReceiver { *; }
 -keep class top.yogiczy.mytv.tv.utlis.VoiceCommandBus { *; }
 -keep class top.yogiczy.mytv.tv.utlis.VoiceCommandBus$* { *; }
+-keep class top.yogiczy.mytv.tv.utlis.HdpIiyService { *; }
+-keep class top.yogiczy.mytv.tv.utlis.HdpChannelRegistry { *; }
+-keep class top.yogiczy.mytv.tv.utlis.HdpIiyService$HdpChannelEntry { *; }

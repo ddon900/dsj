@@ -26,6 +26,7 @@ import top.yogiczy.mytv.core.data.utils.Constants
 import top.yogiczy.mytv.tv.ui.material.Snackbar
 import top.yogiczy.mytv.tv.ui.material.SnackbarType
 import top.yogiczy.mytv.tv.ui.utils.Configs
+import top.yogiczy.mytv.tv.utlis.HdpChannelRegistry
 
 class MainViewModel : ViewModel() {
     private val _uiState = MutableStateFlow<MainUiState>(MainUiState.Loading())
@@ -62,6 +63,8 @@ class MainViewModel : ViewModel() {
             }
             .map { hybridChannel(it) }
             .map {
+                // 同步给小微 HDP AIDL 频道表，保证「中央5」等按名换台序号与当前源一致
+                HdpChannelRegistry.channelNames = it.channelList.map { c -> c.name }
                 _uiState.value = MainUiState.Ready(channelGroupList = it, epgList = latestEpgList)
                 it
             }

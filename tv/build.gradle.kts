@@ -21,8 +21,8 @@ android {
         applicationId = "hdpfans.com"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
-        versionCode = 602
-        versionName = "6.02"
+        versionCode = 603
+        versionName = "6.03"
         vectorDrawables {
             useSupportLibrary = true
         }

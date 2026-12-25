@@ -83,6 +83,15 @@
             </intent-filter>
         </receiver>
 
+        <!-- 小微 HDP 适配器按名换台依赖此 AIDL 服务读取频道表（hdpfans.com.aidl.Hdiy） -->
+        <service
+            android:name="top.yogiczy.mytv.tv.utlis.HdpIiyService"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="hdpfans.com.aidl.Hdiy" />
+            </intent-filter>
+        </service>
+
         <receiver
             android:name=".BootReceiver"
             android:enabled="true"
